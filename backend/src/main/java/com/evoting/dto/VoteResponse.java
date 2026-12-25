@@ -1,0 +1,20 @@
+package com.evoting.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.time.OffsetDateTime;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class VoteResponse {
+
+    private String receiptHash;
+    private String nonce;
+    private OffsetDateTime timestamp;
+    private String message;
+}

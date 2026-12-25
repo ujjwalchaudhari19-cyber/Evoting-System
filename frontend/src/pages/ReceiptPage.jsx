@@ -1,0 +1,5 @@
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { voteApi } from '../api/client';
+import { Alert, PageHeading, SkeletonTable } from '../components/UI';
+export default function ReceiptPage() { const { hash } = useParams(); const [receipt, setReceipt] = useState(null); const [error, setError] = useState(''); useEffect(() => { voteApi.lookupReceipt(hash).then((r) => setReceipt(r.data)).catch((e) => setError(e.response?.data?.message || 'Receipt could not be verified.')); }, [hash]); if (!receipt && !error) return <SkeletonTable rows={2} />; return <><PageHeading title="Receipt verification">A verification result never displays a candidate choice.</PageHeading>{error || !receipt?.exists ? <Alert tone="error" title="Not found">{error || receipt?.message || 'The receipt was not found.'}</Alert> : <section className="panel"><Alert tone="success" title="Found">This receipt belongs to {receipt.electionTitle}.</Alert><div className="receipt-field">{hash}</div></section>}</>; }

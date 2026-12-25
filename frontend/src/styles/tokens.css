@@ -1,0 +1,17 @@
+:root {
+  --paper: #F2EEE4;
+  --surface: #FAF8F2;
+  --ink: #17211F;
+  --ink-muted: #4F5A56;
+  --rule: #CFC8B6;
+  --primary: #1F4D45;
+  --primary-ink: #F2EEE4;
+  --danger: #A4412A;
+  --ochre: #8A6D2F;
+  --slate: #4A5D78;
+  --series-five: #6B6B63;
+  --radius: 2px;
+  --z-header: 400;
+  --z-backdrop: 500;
+  --z-dialog: 600;
+}
